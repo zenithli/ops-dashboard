@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.bak
+.claude/
+
+# Never commit plaintext source dashboards
+source/
+*-source.html
+*.plain.html
