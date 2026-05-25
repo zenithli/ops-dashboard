@@ -35,15 +35,14 @@ const tag = cipher.getAuthTag();
 // On-disk format: salt(16) | iv(12) | tag(16) | ciphertext(rest), base64.
 const blob = Buffer.concat([salt, iv, tag, ct]).toString('base64');
 
-const titleMatch = plaintext.match(/<title>([^<]+)<\/title>/i);
-const innerTitle = titleMatch ? titleMatch[1].trim() : 'Protected page';
-
+// Do NOT carry the source title into the wrapper — that would leak the
+// dashboard name into the browser tab and the publicly visible HTML.
 const wrapper = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔒 ${innerTitle.replace(/[<>&]/g, '')}</title>
+<title>🔒 Protected</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
